@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Excel → PDF — DocuConvert{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-content d-flex align-items-center gap-3">
+      <div class="page-header-icon excel"><i class="bi bi-file-excel"></i></div>
+      <div>
+        <h1>Excel → PDF Dönüştür</h1>
+        <p>XLSX veya XLS tablolarınızı PDF formatına aktarın</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="upload-card">
+        <div class="upload-card-header">
+          <div style="width:40px;height:40px;background:rgba(34,197,94,.1);border-radius:.75rem;display:flex;align-items:center;justify-content:center;color:#22c55e;font-size:1.1rem;flex-shrink:0;">
+            <i class="bi bi-file-excel"></i>
+          </div>
+          <div>
+            <h4>Excel Dosyası Seçin</h4>
+            <p>XLSX veya XLS formatı desteklenir</p>
+          </div>
+        </div>
+
+        <div class="upload-card-body">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-4">
+              <div class="drop-zone">
+                <input type="file" name="excel_file" accept=".xlsx,.xls" required>
+                <div class="drop-icon" style="background:linear-gradient(135deg,rgba(34,197,94,.1),rgba(22,163,74,.1));color:#22c55e">
+                  <i class="bi bi-file-excel-fill"></i>
+                </div>
+                <h6>Excel dosyasını buraya sürükleyin</h6>
+                <p>veya <span class="browse-link">bilgisayardan seçin</span></p>
+                <p style="font-size:.78rem;color:#94a3b8;margin-top:.5rem;">
+                  <i class="bi bi-info-circle me-1"></i>.xlsx ve .xls formatları desteklenir • Maks. 50 MB
+                </p>
+              </div>
+            </div>
+
+            <div class="info-box warning mb-4">
+              <i class="bi bi-exclamation-triangle-fill" style="color:#f59e0b"></i>
+              <span><strong>Not:</strong> Çalışma kitabındaki <strong>tüm sayfalar (sheet)</strong> PDF'e aktarılır. Büyük tablolar daha fazla sürebilir.</span>
+            </div>
+
+            <button type="submit" class="btn-submit excel">
+              <i class="bi bi-filetype-pdf"></i>
+              PDF'e Dönüştür ve İndir
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <h6><i class="bi bi-exclamation-triangle-fill" style="color:#f59e0b"></i>Gereksinim</h6>
+        <p style="font-size:.845rem;color:var(--text-muted);margin:0;">
+          Bu özellik sunucuda <strong>LibreOffice</strong> gerektirir.
+          <span class="code-example">C:\Program Files\LibreOffice\program\soffice.exe</span> yolunda kurulu olmalıdır.<br>
+          Kurulu değilse <a href="https://www.libreoffice.org/download/libreoffice/" target="_blank" rel="noopener" style="color:var(--primary)">buradan indirin</a>.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

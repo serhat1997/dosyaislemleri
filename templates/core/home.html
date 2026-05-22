@@ -1,0 +1,303 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}DocuConvert — Profesyonel Belge Dönüştürücü{% endblock %}
+
+{% block content %}
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Ücretsiz &amp; Güvenli Platform
+        </div>
+        <h1>
+          Belgelerinizi<br>
+          <span class="gradient-text">Saniyeler İçinde</span><br>
+          Dönüştürün
+        </h1>
+        <p>
+          PDF düzenleme, Word ve Excel'den PDF'e dönüştürme işlemlerini tek platformda yapın.
+          Yükleme, işleme, indirme — bu kadar basit.
+        </p>
+        <div class="hero-cta">
+          <a href="{% url 'pdf_tools:merge' %}" class="btn-hero-primary">
+            <i class="bi bi-play-fill"></i>Hemen Başla
+          </a>
+          <a href="#tools" class="btn-hero-secondary">
+            <i class="bi bi-grid-3x3-gap"></i>Araçlara Bak
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number" data-target="50000">0</div>
+            <div class="stat-label">İşlenen Dosya</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="7">0</div>
+            <div class="stat-label">Aktif Araç</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">50 MB</div>
+            <div class="stat-label">Dosya Limiti</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 hero-visual">
+        <a href="{% url 'pdf_tools:merge' %}" class="floating-card">
+          <div class="fc-icon pdf"><i class="bi bi-files"></i></div>
+          <div class="fc-text">
+            <strong>PDF Birleştir</strong>
+            <span>Birden fazla PDF'i tek dosyada birleştir</span>
+          </div>
+          <i class="bi bi-arrow-right ms-auto" style="color:rgba(255,255,255,.3)"></i>
+        </a>
+        <a href="{% url 'pdf_tools:delete_pages' %}" class="floating-card">
+          <div class="fc-icon merge"><i class="bi bi-file-minus"></i></div>
+          <div class="fc-text">
+            <strong>Sayfa Sil / Çıkar</strong>
+            <span>İstemediğin sayfaları PDF'den kaldır</span>
+          </div>
+          <i class="bi bi-arrow-right ms-auto" style="color:rgba(255,255,255,.3)"></i>
+        </a>
+        <a href="{% url 'word_tools:to_pdf' %}" class="floating-card">
+          <div class="fc-icon word"><i class="bi bi-file-word"></i></div>
+          <div class="fc-text">
+            <strong>Word → PDF</strong>
+            <span>DOCX dosyasını anında PDF'e dönüştür</span>
+          </div>
+          <i class="bi bi-arrow-right ms-auto" style="color:rgba(255,255,255,.3)"></i>
+        </a>
+        <a href="{% url 'excel_tools:to_pdf' %}" class="floating-card">
+          <div class="fc-icon excel"><i class="bi bi-file-excel"></i></div>
+          <div class="fc-text">
+            <strong>Excel → PDF</strong>
+            <span>XLSX tablolarını PDF formatına çevir</span>
+          </div>
+          <i class="bi bi-arrow-right ms-auto" style="color:rgba(255,255,255,.3)"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0 80L1440 80L1440 30C1200 80 960 0 720 30C480 60 240 0 0 30L0 80Z" fill="#f0f4ff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══ TOOLS ═══ -->
+<section id="tools" class="py-5" style="background:#f0f4ff;">
+  <div class="container">
+
+    <!-- PDF Araçları -->
+    <div class="mb-5">
+      <div class="d-flex align-items-end justify-content-between mb-4 flex-wrap gap-3">
+        <div>
+          <div class="section-badge pdf"><i class="bi bi-filetype-pdf"></i>PDF Araçları</div>
+          <h2 class="section-title mb-1">PDF İşlemleri</h2>
+          <p class="section-subtitle mb-0">Dosyalarınızı birleştirin, bölün, düzenleyin</p>
+        </div>
+        <a href="{% url 'pdf_tools:merge' %}" style="font-size:.875rem;font-weight:600;color:var(--pdf-color);text-decoration:none;">
+          Tüm araçlar <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4">
+        {% with tools=forloop %}
+        <div class="col-sm-6 col-xl-4">
+          <a href="{% url 'pdf_tools:merge' %}" class="tool-card pdf">
+            <div class="tool-card-body">
+              <div class="tool-icon pdf"><i class="bi bi-files"></i></div>
+              <div class="tool-card-title">PDF Birleştir</div>
+              <div class="tool-card-text">Birden fazla PDF dosyasını sırasıyla tek bir belgede birleştirin.</div>
+            </div>
+            <div class="tool-card-footer">
+              <span class="tool-card-link pdf">Kullan <i class="bi bi-arrow-right"></i></span>
+              <span style="font-size:.75rem;color:var(--text-muted);">Çoklu yükleme</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-xl-4">
+          <a href="{% url 'pdf_tools:delete_pages' %}" class="tool-card pdf">
+            <div class="tool-card-body">
+              <div class="tool-icon pdf"><i class="bi bi-file-minus"></i></div>
+              <div class="tool-card-title">Sayfa Sil</div>
+              <div class="tool-card-text">PDF'den istemediğiniz sayfaları tek tek veya aralık belirterek silin.</div>
+            </div>
+            <div class="tool-card-footer">
+              <span class="tool-card-link pdf">Kullan <i class="bi bi-arrow-right"></i></span>
+              <span style="font-size:.75rem;color:var(--text-muted);">1,3-5 formatı</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-xl-4">
+          <a href="{% url 'pdf_tools:extract_pages' %}" class="tool-card pdf">
+            <div class="tool-card-body">
+              <div class="tool-icon pdf"><i class="bi bi-file-earmark-arrow-down"></i></div>
+              <div class="tool-card-title">Sayfa Çıkar</div>
+              <div class="tool-card-text">Belirli sayfaları ayrı bir PDF dosyası olarak kaydedin ve indirin.</div>
+            </div>
+            <div class="tool-card-footer">
+              <span class="tool-card-link pdf">Kullan <i class="bi bi-arrow-right"></i></span>
+              <span style="font-size:.75rem;color:var(--text-muted);">Aralık desteği</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-xl-4">
+          <a href="{% url 'pdf_tools:rotate' %}" class="tool-card pdf">
+            <div class="tool-card-body">
+              <div class="tool-icon pdf"><i class="bi bi-arrow-clockwise"></i></div>
+              <div class="tool-card-title">PDF Döndür</div>
+              <div class="tool-card-text">Sayfaları 90°, 180° veya 270° döndürün. Tüm sayfalar ya seçili sayfalar.</div>
+            </div>
+            <div class="tool-card-footer">
+              <span class="tool-card-link pdf">Kullan <i class="bi bi-arrow-right"></i></span>
+              <span style="font-size:.75rem;color:var(--text-muted);">90° / 180° / 270°</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-xl-4">
+          <a href="{% url 'pdf_tools:add_pages' %}" class="tool-card pdf">
+            <div class="tool-card-body">
+              <div class="tool-icon pdf"><i class="bi bi-file-plus"></i></div>
+              <div class="tool-card-title">Sayfa Ekle</div>
+              <div class="tool-card-text">Bir PDF'in sayfalarını başka bir PDF'e istediğiniz konuma ekleyin.</div>
+            </div>
+            <div class="tool-card-footer">
+              <span class="tool-card-link pdf">Kullan <i class="bi bi-arrow-right"></i></span>
+              <span style="font-size:.75rem;color:var(--text-muted);">Konum seçimi</span>
+            </div>
+          </a>
+        </div>
+        {% endwith %}
+      </div>
+    </div>
+
+    <!-- Word & Excel -->
+    <div class="row g-4 mb-5">
+      <div class="col-lg-6">
+        <div class="section-badge word" style="margin-bottom:.75rem;"><i class="bi bi-file-word"></i>Word Araçları</div>
+        <h2 class="section-title mb-1">Word İşlemleri</h2>
+        <p class="section-subtitle mb-3">DOCX dosyalarını PDF'e dönüştürün</p>
+        <a href="{% url 'word_tools:to_pdf' %}" class="convert-card word">
+          <div class="convert-icon word"><i class="bi bi-file-word"></i></div>
+          <div class="convert-text">
+            <strong>Word → PDF Dönüştür</strong>
+            <span>DOCX / DOC dosyasını PDF'e çevir — biçimlendirme korunur</span>
+          </div>
+          <div class="convert-arrow word"><i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-lg-6">
+        <div class="section-badge excel" style="margin-bottom:.75rem;"><i class="bi bi-file-excel"></i>Excel Araçları</div>
+        <h2 class="section-title mb-1">Excel İşlemleri</h2>
+        <p class="section-subtitle mb-3">XLSX tablolarını PDF olarak dışa aktarın</p>
+        <a href="{% url 'excel_tools:to_pdf' %}" class="convert-card excel">
+          <div class="convert-icon excel"><i class="bi bi-file-excel"></i></div>
+          <div class="convert-text">
+            <strong>Excel → PDF Dönüştür</strong>
+            <span>XLSX / XLS tablolarını PDF'e dönüştür — tüm sayfalar dahil</span>
+          </div>
+          <div class="convert-arrow excel"><i class="bi bi-arrow-right"></i></div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="how-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Nasıl Kullanılır?</h2>
+      <p class="section-subtitle">3 adımda işleminizi tamamlayın</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="step-card">
+          <div class="step-icon-wrap"><i class="bi bi-cloud-upload" style="color:var(--primary)"></i></div>
+          <div class="step-number">1</div>
+          <div class="step-title">Dosyayı Yükle</div>
+          <div class="step-desc">PDF, Word veya Excel dosyanızı seçin ya da sürükleyip bırakın. Maksimum 50 MB.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card">
+          <div class="step-icon-wrap"><i class="bi bi-gear-wide-connected" style="color:var(--secondary)"></i></div>
+          <div class="step-number">2</div>
+          <div class="step-title">İşlemi Seç</div>
+          <div class="step-desc">Birleştir, sil, çıkar, döndür veya dönüştür — ihtiyacınıza göre seçin.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card">
+          <div class="step-icon-wrap"><i class="bi bi-download" style="color:var(--accent)"></i></div>
+          <div class="step-number">3</div>
+          <div class="step-title">İndir</div>
+          <div class="step-desc">İşlenen dosyanız anında indirilir. Sunucudaki geçici dosyalar otomatik silinir.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST ═══ -->
+<section class="trust-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Neden DocuConvert?</h2>
+      <p class="section-subtitle">Güvenilir, hızlı ve kullanımı kolay</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="trust-card">
+          <div class="trust-icon" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);color:#7c3aed;">
+            <i class="bi bi-shield-lock-fill"></i>
+          </div>
+          <h6 style="font-weight:700;letter-spacing:-.02em;margin-bottom:.4rem;">Tam Güvenlik</h6>
+          <p style="font-size:.845rem;color:var(--text-muted);margin:0;">Dosyalar SSL ile şifreli aktarılır ve işlem sonrası silinir.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="trust-card">
+          <div class="trust-icon" style="background:linear-gradient(135deg,#fef9c3,#fef08a);color:#ca8a04;">
+            <i class="bi bi-lightning-charge-fill"></i>
+          </div>
+          <h6 style="font-weight:700;letter-spacing:-.02em;margin-bottom:.4rem;">Yıldırım Hızı</h6>
+          <p style="font-size:.845rem;color:var(--text-muted);margin:0;">Sunucu taraflı işlem sayesinde dosyanız saniyeler içinde hazır.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="trust-card">
+          <div class="trust-icon" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#16a34a;">
+            <i class="bi bi-gift-fill"></i>
+          </div>
+          <h6 style="font-weight:700;letter-spacing:-.02em;margin-bottom:.4rem;">Tamamen Ücretsiz</h6>
+          <p style="font-size:.845rem;color:var(--text-muted);margin:0;">Kayıt gerektirmez, kredi kartı istemez. Sınırsız kullanın.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="trust-card">
+          <div class="trust-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#2563eb;">
+            <i class="bi bi-phone-fill"></i>
+          </div>
+          <h6 style="font-weight:700;letter-spacing:-.02em;margin-bottom:.4rem;">Her Cihazda</h6>
+          <p style="font-size:.845rem;color:var(--text-muted);margin:0;">Masaüstü, tablet veya mobil — tüm ekranlara uyumlu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

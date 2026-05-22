@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Sayfa Ekle — DocuConvert{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-content d-flex align-items-center gap-3">
+      <div class="page-header-icon pdf"><i class="bi bi-file-plus"></i></div>
+      <div>
+        <h1>PDF Sayfa Ekle</h1>
+        <p>Bir PDF'in sayfalarını başka bir PDF'e ekleyin</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="upload-card">
+        <div class="upload-card-header">
+          <div style="width:40px;height:40px;background:rgba(239,68,68,.1);border-radius:.75rem;display:flex;align-items:center;justify-content:center;color:#ef4444;font-size:1.1rem;flex-shrink:0;">
+            <i class="bi bi-file-plus"></i>
+          </div>
+          <div>
+            <h4>İki PDF Seçin</h4>
+            <p>Ana dosya ve eklenecek dosyayı belirleyin</p>
+          </div>
+        </div>
+
+        <div class="upload-card-body">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-4">
+              <label class="form-label-pro">
+                <i class="bi bi-1-circle-fill me-1" style="color:var(--primary)"></i>
+                Ana PDF Dosyası
+              </label>
+              <div class="drop-zone">
+                <input type="file" name="base_pdf" accept=".pdf" required>
+                <div class="drop-icon" style="width:52px;height:52px;font-size:1.4rem;"><i class="bi bi-file-earmark-pdf"></i></div>
+                <h6 style="font-size:.875rem;">Ana PDF — sayfa eklenecek dosya</h6>
+                <p>Sürükleyin veya seçin</p>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label-pro">
+                <i class="bi bi-2-circle-fill me-1" style="color:var(--secondary)"></i>
+                Eklenecek PDF Dosyası
+              </label>
+              <div class="drop-zone">
+                <input type="file" name="insert_pdf" accept=".pdf" required>
+                <div class="drop-icon" style="width:52px;height:52px;font-size:1.4rem;background:linear-gradient(135deg,rgba(139,92,246,.1),rgba(99,102,241,.1));color:var(--secondary)"><i class="bi bi-file-earmark-plus"></i></div>
+                <h6 style="font-size:.875rem;">Eklenecek PDF — sayfaları alınacak dosya</h6>
+                <p>Sürükleyin veya seçin</p>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label-pro">Ekleme Konumu <span style="font-weight:400;color:var(--text-muted);">(isteğe bağlı)</span></label>
+              <input type="number" name="position" class="form-control-pro"
+                     placeholder="Boş bırakırsanız sona eklenir" min="1">
+              <div class="form-hint">
+                <i class="bi bi-info-circle"></i>
+                <span>Örnek: <strong>3</strong> yazarsanız, 3. sayfadan sonra eklenir. Boş = sona ekle.</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit pdf">
+              <i class="bi bi-file-plus"></i>
+              Sayfaları Ekle ve İndir
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

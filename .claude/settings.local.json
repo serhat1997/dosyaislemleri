@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install *)",
+      "Bash(django-admin startproject *)",
+      "Bash(python manage.py startapp core)",
+      "Bash(python manage.py startapp pdf_tools)",
+      "Bash(python manage.py startapp word_tools)",
+      "Bash(python manage.py startapp excel_tools)",
+      "Bash(python manage.py startapp converter)",
+      "Bash(cd \"c:\\\\Users\\\\SPERKKARA\\\\Desktop\\\\Yeni klasör \\(2\\)\" && mkdir -p static/css static/js static/images templates/core templates/pdf_tools templates/word_tools templates/excel_tools templates/converter media/uploads media/converted 2>&1)",
+      "Bash(python manage.py migrate)",
+      "Bash(python manage.py check)",
+      "Bash(timeout 5 python manage.py runserver 8000)",
+      "Bash(dir /s /b *.py *.html *.css *.js *.txt *.md)"
+    ]
+  }
+}

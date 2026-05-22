@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}DocuConvert — Profesyonel Belge Dönüştürücü{% endblock %}</title>
+  <meta name="description" content="PDF, Word ve Excel belgelerinizi kolayca dönüştürün ve düzenleyin. Ücretsiz, hızlı ve güvenli.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="loading-spinner"></div>
+  <p class="loading-text">Dosyanız işleniyor, lütfen bekleyin…</p>
+</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar-pro">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between w-100">
+
+      <!-- Brand -->
+      <a class="navbar-brand-pro" href="{% url 'core:home' %}">
+        <div class="brand-icon"><i class="bi bi-file-earmark-arrow-up-fill"></i></div>
+        <span class="brand-text">Docu<span>Convert</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="navbar-nav flex-row gap-1 d-none d-lg-flex align-items-center">
+        <li class="nav-item">
+          <a class="nav-link-pro" href="{% url 'core:home' %}">
+            <i class="bi bi-house me-1"></i>Ana Sayfa
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link-pro dropdown-toggle" href="#" data-bs-toggle="dropdown" data-bs-auto-close="true">
+            <i class="bi bi-filetype-pdf me-1" style="color:#fca5a5"></i>PDF İşlemleri
+          </a>
+          <ul class="dropdown-menu dropdown-menu-pro">
+            <li><a class="dropdown-item-pro" href="{% url 'pdf_tools:merge' %}"><i class="bi bi-files" style="color:#fca5a5"></i>PDF Birleştir</a></li>
+            <li><a class="dropdown-item-pro" href="{% url 'pdf_tools:delete_pages' %}"><i class="bi bi-file-minus" style="color:#fca5a5"></i>Sayfa Sil</a></li>
+            <li><a class="dropdown-item-pro" href="{% url 'pdf_tools:extract_pages' %}"><i class="bi bi-file-earmark-arrow-down" style="color:#fca5a5"></i>Sayfa Çıkar</a></li>
+            <li><a class="dropdown-item-pro" href="{% url 'pdf_tools:rotate' %}"><i class="bi bi-arrow-clockwise" style="color:#fca5a5"></i>PDF Döndür</a></li>
+            <li><a class="dropdown-item-pro" href="{% url 'pdf_tools:add_pages' %}"><i class="bi bi-file-plus" style="color:#fca5a5"></i>Sayfa Ekle</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link-pro dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            <i class="bi bi-file-word me-1" style="color:#93c5fd"></i>Word
+          </a>
+          <ul class="dropdown-menu dropdown-menu-pro">
+            <li><a class="dropdown-item-pro" href="{% url 'word_tools:to_pdf' %}"><i class="bi bi-filetype-pdf" style="color:#93c5fd"></i>Word → PDF</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link-pro dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            <i class="bi bi-file-excel me-1" style="color:#86efac"></i>Excel
+          </a>
+          <ul class="dropdown-menu dropdown-menu-pro">
+            <li><a class="dropdown-item-pro" href="{% url 'excel_tools:to_pdf' %}"><i class="bi bi-filetype-pdf" style="color:#86efac"></i>Excel → PDF</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- Mobile toggle -->
+      <button class="navbar-toggler-pro d-lg-none" data-bs-toggle="collapse" data-bs-target="#mobileMenu" aria-expanded="false">
+        <i class="bi bi-list fs-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="collapse" id="mobileMenu">
+      <div class="py-3 border-top border-white border-opacity-10 mt-2">
+        <a class="dropdown-item-pro" href="{% url 'core:home' %}"><i class="bi bi-house"></i>Ana Sayfa</a>
+        <div class="dropdown-item-pro opacity-50" style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;margin-top:.75rem;">PDF İşlemleri</div>
+        <a class="dropdown-item-pro" href="{% url 'pdf_tools:merge' %}"><i class="bi bi-files" style="color:#fca5a5"></i>PDF Birleştir</a>
+        <a class="dropdown-item-pro" href="{% url 'pdf_tools:delete_pages' %}"><i class="bi bi-file-minus" style="color:#fca5a5"></i>Sayfa Sil</a>
+        <a class="dropdown-item-pro" href="{% url 'pdf_tools:extract_pages' %}"><i class="bi bi-file-earmark-arrow-down" style="color:#fca5a5"></i>Sayfa Çıkar</a>
+        <a class="dropdown-item-pro" href="{% url 'pdf_tools:rotate' %}"><i class="bi bi-arrow-clockwise" style="color:#fca5a5"></i>PDF Döndür</a>
+        <a class="dropdown-item-pro" href="{% url 'pdf_tools:add_pages' %}"><i class="bi bi-file-plus" style="color:#fca5a5"></i>Sayfa Ekle</a>
+        <div class="dropdown-item-pro opacity-50" style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;margin-top:.75rem;">Dönüştürme</div>
+        <a class="dropdown-item-pro" href="{% url 'word_tools:to_pdf' %}"><i class="bi bi-file-word" style="color:#93c5fd"></i>Word → PDF</a>
+        <a class="dropdown-item-pro" href="{% url 'excel_tools:to_pdf' %}"><i class="bi bi-file-excel" style="color:#86efac"></i>Excel → PDF</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ FLASH MESSAGES ═══ -->
+{% if messages %}
+<div class="container" style="margin-top:1.25rem;">
+  {% for message in messages %}
+  {% if message.tags == 'error' %}
+  <div class="alert-pro error alert-dismissible mb-2" data-auto-dismiss role="alert">
+    <i class="bi bi-exclamation-circle-fill"></i>
+    <span>{{ message }}</span>
+    <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:invert(0.3)"></button>
+  </div>
+  {% elif message.tags == 'success' %}
+  <div class="alert-pro success alert-dismissible mb-2" data-auto-dismiss role="alert">
+    <i class="bi bi-check-circle-fill"></i>
+    <span>{{ message }}</span>
+    <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:invert(0.3)"></button>
+  </div>
+  {% else %}
+  <div class="alert-pro info alert-dismissible mb-2" data-auto-dismiss role="alert">
+    <i class="bi bi-info-circle-fill"></i>
+    <span>{{ message }}</span>
+    <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:invert(0.3)"></button>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main>{% block content %}{% endblock %}</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer-pro">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <div class="footer-brand-icon"><i class="bi bi-file-earmark-arrow-up-fill"></i></div>
+          <span class="footer-brand-name">DocuConvert</span>
+        </div>
+        <p class="footer-desc">Profesyonel belge dönüştürme ve düzenleme platformu. Hızlı, güvenli ve tamamen ücretsiz.</p>
+      </div>
+      <div class="col-6 col-lg-2 offset-lg-1">
+        <p class="footer-heading">PDF Araçları</p>
+        <a class="footer-link" href="{% url 'pdf_tools:merge' %}">PDF Birleştir</a>
+        <a class="footer-link" href="{% url 'pdf_tools:delete_pages' %}">Sayfa Sil</a>
+        <a class="footer-link" href="{% url 'pdf_tools:extract_pages' %}">Sayfa Çıkar</a>
+        <a class="footer-link" href="{% url 'pdf_tools:rotate' %}">PDF Döndür</a>
+        <a class="footer-link" href="{% url 'pdf_tools:add_pages' %}">Sayfa Ekle</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <p class="footer-heading">Dönüştürme</p>
+        <a class="footer-link" href="{% url 'word_tools:to_pdf' %}">Word → PDF</a>
+        <a class="footer-link" href="{% url 'excel_tools:to_pdf' %}">Excel → PDF</a>
+      </div>
+      <div class="col-12 col-lg-3">
+        <p class="footer-heading">Güvenlik & Gizlilik</p>
+        <p style="font-size:.845rem;color:rgba(255,255,255,.35);line-height:1.6;">
+          Yüklediğiniz dosyalar işlem sonrası otomatik olarak silinir. Verileriniz üçüncü taraflarla paylaşılmaz.
+        </p>
+        <div class="d-flex gap-2 flex-wrap mt-1">
+          <span class="footer-badge"><i class="bi bi-shield-check me-1"></i>SSL Şifreli</span>
+          <span class="footer-badge"><i class="bi bi-trash me-1"></i>Otomatik Silme</span>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span>&copy; 2026 DocuConvert. Tüm hakları saklıdır.</span>
+      <div class="footer-badges">
+        <span class="footer-badge">PDF</span>
+        <span class="footer-badge">Word</span>
+        <span class="footer-badge">Excel</span>
+        <span class="footer-badge">Django 6</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{% load static %}
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

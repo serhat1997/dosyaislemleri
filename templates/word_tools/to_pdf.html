@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Word → PDF — DocuConvert{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-content d-flex align-items-center gap-3">
+      <div class="page-header-icon word"><i class="bi bi-file-word"></i></div>
+      <div>
+        <h1>Word → PDF Dönüştür</h1>
+        <p>DOCX veya DOC dosyanızı yüksek kalitede PDF'e dönüştürün</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="upload-card">
+        <div class="upload-card-header">
+          <div style="width:40px;height:40px;background:rgba(59,130,246,.1);border-radius:.75rem;display:flex;align-items:center;justify-content:center;color:#3b82f6;font-size:1.1rem;flex-shrink:0;">
+            <i class="bi bi-file-word"></i>
+          </div>
+          <div>
+            <h4>Word Dosyası Seçin</h4>
+            <p>DOCX veya DOC formatı desteklenir</p>
+          </div>
+        </div>
+
+        <div class="upload-card-body">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-4">
+              <div class="drop-zone">
+                <input type="file" name="word_file" accept=".docx,.doc" required>
+                <div class="drop-icon" style="background:linear-gradient(135deg,rgba(59,130,246,.1),rgba(37,99,235,.1));color:#3b82f6">
+                  <i class="bi bi-file-word-fill"></i>
+                </div>
+                <h6>Word dosyasını buraya sürükleyin</h6>
+                <p>veya <span class="browse-link">bilgisayardan seçin</span></p>
+                <p style="font-size:.78rem;color:#94a3b8;margin-top:.5rem;">
+                  <i class="bi bi-info-circle me-1"></i>.docx ve .doc formatları desteklenir • Maks. 50 MB
+                </p>
+              </div>
+            </div>
+
+            <div class="info-box mb-4">
+              <i class="bi bi-cpu-fill"></i>
+              <span>Dönüştürme işlemi sunucuda <strong>LibreOffice</strong> ile gerçekleştirilir. Tablolar, resimler ve biçimlendirme korunur. Büyük dosyalar birkaç saniye sürebilir.</span>
+            </div>
+
+            <button type="submit" class="btn-submit word">
+              <i class="bi bi-filetype-pdf"></i>
+              PDF'e Dönüştür ve İndir
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <h6><i class="bi bi-exclamation-triangle-fill" style="color:#f59e0b"></i>Gereksinim</h6>
+        <p style="font-size:.845rem;color:var(--text-muted);margin:0;">
+          Bu özellik sunucuda <strong>LibreOffice</strong> gerektirir.
+          Windows için varsayılan yol: <span class="code-example">C:\Program Files\LibreOffice\program\soffice.exe</span><br>
+          LibreOffice kurulu değilse <a href="https://www.libreoffice.org/download/libreoffice/" target="_blank" rel="noopener" style="color:var(--primary)">buradan indirin</a>.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

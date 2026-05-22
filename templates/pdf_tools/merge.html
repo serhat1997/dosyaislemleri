@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}PDF Birleştir — DocuConvert{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-content d-flex align-items-center gap-3">
+      <div class="page-header-icon pdf"><i class="bi bi-files"></i></div>
+      <div>
+        <h1>PDF Birleştir</h1>
+        <p>Birden fazla PDF dosyasını sırayla tek bir belgede birleştirin</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="upload-card">
+        <div class="upload-card-header">
+          <div style="width:40px;height:40px;background:rgba(239,68,68,.1);border-radius:.75rem;display:flex;align-items:center;justify-content:center;color:#ef4444;font-size:1.1rem;flex-shrink:0;">
+            <i class="bi bi-files"></i>
+          </div>
+          <div>
+            <h4>Dosyaları Seçin</h4>
+            <p>Sürükleyip bırakın veya bilgisayarınızdan seçin</p>
+          </div>
+        </div>
+
+        <div class="upload-card-body">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="drop-zone mb-3" id="drop-zone">
+              <input type="file" name="pdf_files" id="pdf_files" accept=".pdf" multiple required>
+              <div class="drop-icon"><i class="bi bi-cloud-arrow-up-fill"></i></div>
+              <h6>Dosyaları buraya sürükleyin</h6>
+              <p>ya da <span class="browse-link">bilgisayardan seçin</span></p>
+              <p style="font-size:.78rem;color:#94a3b8;margin-top:.5rem;">
+                <i class="bi bi-info-circle me-1"></i>Birden fazla dosya için Ctrl tuşuna basılı tutun • Yalnızca PDF • Maks. 50 MB
+              </p>
+            </div>
+
+            <div class="info-box mb-4">
+              <i class="bi bi-sort-numeric-down"></i>
+              <span>Dosyalar <strong>seçim sırasına göre</strong> birleştirilir. Sırayı değiştirmek için yeniden seçin.</span>
+            </div>
+
+            <button type="submit" class="btn-submit pdf">
+              <i class="bi bi-files"></i>
+              PDF'leri Birleştir ve İndir
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <h6><i class="bi bi-lightbulb-fill" style="color:#f59e0b"></i>İpuçları</h6>
+        <ol>
+          <li>Birleştirmek istediğiniz tüm PDF dosyalarını seçin.</li>
+          <li>Dosyalar listedeki sıraya göre birleştirilir.</li>
+          <li>Sırayı değiştirmek için dosyaları farklı sırayla seçin.</li>
+          <li>"Birleştir" butonuna tıklayın — dosyanız otomatik indirilir.</li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}
